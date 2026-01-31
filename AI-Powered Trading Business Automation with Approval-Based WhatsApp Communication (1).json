@@ -1,0 +1,2231 @@
+{
+  "name": "AI-Powered Trading Business Automation with Approval-Based WhatsApp Communication",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "fc5a046c-32ab-461d-80e6-f92035ff45c4",
+      "name": "Daily 10 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -432,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7bf1c09c-9b43-42ec-8b39-bc3aada50d69",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE",
+          "mode": "list",
+          "cachedResultName": "Business Contact Information (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1364420266,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE/edit#gid=1364420266"
+        },
+        "options": {}
+      },
+      "id": "0e8204f7-0bd9-4d54-bda1-e8dad8b45dca",
+      "name": "Get Supplier Master Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        -112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE",
+          "mode": "list",
+          "cachedResultName": "Business Contact Information (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1364420266,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IfMXYAazeS6fVUrl1ka3eEaINNBabLNlVIZQtybuVfE/edit#gid=1364420266"
+        },
+        "options": {}
+      },
+      "id": "b657ce6e-1e40-4c21-b4d6-95114e4f2728",
+      "name": "Get Buyer Master Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "45b40a5b-8f3d-4ea4-8df2-b6695813b3e0",
+      "name": "Filter High Priority Suppliers",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        240,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "fdfa9de7-d371-4067-bfdf-9754720fdaa4",
+      "name": "Filter Active Buyers",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        240,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "0f95200d-d077-493f-b838-afddee542230",
+      "name": "Generate Supplier Messages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "63dbc58d-8ab9-4815-b446-f60f74402c1b",
+      "name": "Generate Buyer Messages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "82809459-bf75-46ad-b967-e2e169373cba",
+      "name": "Combine All Messages for Approval",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "818bf5eb-189a-459c-9eaa-b1c65666d007",
+      "name": "Format Approval Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        -16
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "01c8fa39-7bf0-43a5-9e69-a59124bf896c",
+      "name": "Send Approval Request Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1136,
+        -16
+      ],
+      "webhookId": "cb046fd6-70e9-4a4a-8c26-0ae256aaf8e2"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "9120d57e-29c0-41e9-a5cf-61e7c878013c",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3b219b5c-ed1a-4af0-9211-0dd51022560a",
+      "name": "Approval Response Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        432
+      ],
+      "webhookId": "9120d57e-29c0-41e9-a5cf-61e7c878013c"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "505e621a-3e13-4aec-8013-f40e118ae841",
+      "name": "Check Approval Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "6d520093-9a31-4b79-8cef-b938fc0eb799",
+      "name": "Log Approval Decision",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        416
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "91eaadd5-65f5-4b4e-8a6a-1bb42d317efc",
+      "name": "Get Approved Messages",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        416
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "cc354575-5457-4976-9ab1-7250c97c8b20",
+      "name": "Split Messages for Sending",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        448,
+        416
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "fc2ebb85-6c3b-46fc-92f4-e3a6fd4a2d9c",
+      "name": "Rate Limit Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        416
+      ],
+      "webhookId": "6e3f0f88-251e-489a-8b67-1783e1318c26"
+    },
+    {
+      "parameters": {},
+      "id": "1a22f529-f16a-454a-b54c-b3ccdbf09667",
+      "name": "Send WhatsApp Message",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        416
+      ],
+      "webhookId": "815776cc-30c3-4424-8bc9-7ba3d30aeae7",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "cXHxigmLTjo7zuzO",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "ee4e9ba7-620e-4943-8873-a46dd93834c0",
+      "name": "Log Sent Messages",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        416
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "9807ae0e-b283-4149-a248-6b28c8f29405",
+      "name": "WhatsApp Reply Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        944
+      ],
+      "webhookId": "581acc8d-f9a2-46e5-8820-82ad2c3ee71c"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "21985b88-bd9c-4a53-89aa-a2416400d7a8",
+      "name": "Workflow Configuration Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "94a91254-1d79-49b7-84a4-027110c7107f",
+      "name": "Lookup Contact in Master Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        944
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Supplier"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Buyer"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4dd2dc97-3b1b-4618-8862-f5943fad9ecc",
+      "name": "Route by Contact Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "c68543f0-892c-47fb-88d9-41b68a19a641",
+      "name": "OpenAI Chat Model Supplier",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "autoFix": true
+      },
+      "id": "6cc073d3-ecf1-4482-996d-6549eb950285",
+      "name": "Structured Parser Supplier Data",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        864
+      ]
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "d6d2e4ba-cc0d-41e2-bf90-3c8be7d5b146",
+      "name": "AI Extract Supplier Offer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "bb4b1983-32b3-4b49-934c-b75cd6bef706",
+      "name": "OpenAI Chat Model Buyer",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "autoFix": true
+      },
+      "id": "b654a6cf-45a6-4d0b-bfbc-9f9c98acb804",
+      "name": "Structured Parser Buyer Data",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "id": "1c933e9c-c75a-434e-a5f6-542e0fc0b63a",
+      "name": "AI Extract Buyer Demand",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        496,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "e38f8412-9cac-4d05-952c-8255913b3c6e",
+      "name": "Save Supplier Offer to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1088,
+        640
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "fb4b30e8-4290-42fc-bfe9-390e3356d516",
+      "name": "Save Buyer Demand to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1088,
+        1088
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "10cd2621-cbe8-4aea-9b8f-543eddbdfc46",
+      "name": "Tag Supplier Offer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "22d68853-0aaf-40dc-84ce-82928b6fcb1e",
+      "name": "Tag Buyer Demand",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "f5023cdb-0b6f-4517-9a9f-b6a0458649d7",
+      "name": "Hourly Matching Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -448,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "70f29ccb-9471-4b39-b9a0-74dbc5bffaae",
+      "name": "Workflow Configuration Matching",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "b5315533-b0b9-4c54-992e-79a7633fd52a",
+      "name": "Get Today Supplier Offers",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        1488
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "a2daabe2-060c-4789-a521-d1b73822edbd",
+      "name": "Get Today Buyer Demands",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        1680
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "eaaaf492-c44b-42ac-a593-9848e667ad7d",
+      "name": "Match Offers with Demands",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        224,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a09fd95d-3a73-424f-861e-ce097ce9aeca",
+      "name": "Calculate Profit Margins",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "dba0a6bc-2add-47c0-b37f-997b5595a6a1",
+      "name": "Calculate Risk Scores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7463751b-5899-41e5-851e-353d97743ddb",
+      "name": "Calculate Cash Flow Impact",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "61b00f9e-2c22-4106-aa51-b707477b5a96",
+      "name": "Sort by Best Profit",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f120a49f-ad5c-488b-8204-9339f0f23e56",
+      "name": "Filter Profitable Matches",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a33e3207-22bb-4f65-9530-0bb98b09dc71",
+      "name": "Format Decision Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        1568
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "58ca0325-ce39-4b2f-b2cd-e364fb31c3af",
+      "name": "Send Decision Approval Request",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2016,
+        1568
+      ],
+      "webhookId": "f4b437dd-33dd-4a83-9647-45014766040b"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "49fa39c7-ae37-4c11-acd0-bd2c3d996548",
+      "name": "Save Best Combinations",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1792,
+        1568
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ee179a09-50f9-45bc-85ae-8426dc970b7c",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c93df278-e672-4b5d-8fad-30b78e7ff4de",
+      "name": "Transaction Approval Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        1984
+      ],
+      "webhookId": "ee179a09-50f9-45bc-85ae-8426dc970b7c"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "88049ee6-3ab7-432b-a391-55dd1fb952d5",
+      "name": "Check Transaction Approval",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        1984
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "a819270a-41f0-404c-8d72-582df93b57c1",
+      "name": "Log Transaction Decision",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        1984
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "14f1284b-09ba-4848-892a-b310f76f541f",
+      "name": "Get Approved Transactions",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        1984
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "47b524c9-eb6c-4ffa-b36a-6d4a0ee57d87",
+      "name": "Split Transactions",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        448,
+        1984
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "ffaad62d-64ac-4b99-adc0-a9f98d45abbe",
+      "name": "Format Purchase Order Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        1888
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e659eca6-cdf9-4830-ae56-a913b439223c",
+      "name": "Rate Limit Purchase Messages",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        1888
+      ],
+      "webhookId": "72a78706-f7a6-491f-8bda-ab6324c91de7"
+    },
+    {
+      "parameters": {},
+      "id": "620058b2-4d56-4945-bfbd-5bc4186d8125",
+      "name": "Send Purchase Order to Supplier",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        1888
+      ],
+      "webhookId": "dd0a07db-8e00-4048-bc9b-6d1b456debe6",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "cXHxigmLTjo7zuzO",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "2d3938c3-6a9f-4c7a-9c2d-b33785c6bac4",
+      "name": "Format Sales Confirmation Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        2080
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a8aa6d6b-0726-4d05-a486-9d15ff01b1c7",
+      "name": "Rate Limit Sales Messages",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        2080
+      ],
+      "webhookId": "8c48324b-ada6-4d38-b6c1-755cd04bdc53"
+    },
+    {
+      "parameters": {},
+      "id": "c7d0f8da-9d3e-4029-ab25-3c841e7fff99",
+      "name": "Send Sales Confirmation to Buyer",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        2080
+      ],
+      "webhookId": "5dffddc1-a417-449b-83ff-3c9ce8023dab",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "cXHxigmLTjo7zuzO",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "8b7a4990-6013-4337-a701-4d7df7b44cd6",
+      "name": "Log Purchase Orders",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        1888
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "b96621a2-dff1-4923-aa5f-5f424ca11b96",
+      "name": "Log Sales Confirmations",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        2080
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "7ee9c44b-d627-4706-bf36-0882cf465ed5",
+      "name": "Daily Payment Check Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -448,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1bbc6875-52bd-402c-8f54-ddbd4d69e300",
+      "name": "Workflow Configuration Payments",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "f72e7efb-9063-47d8-940b-dd63b6fd399f",
+      "name": "Get Payment Tracking Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        2496
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4cd38951-6d77-4611-8b97-2b6b8d5feb05",
+      "name": "Calculate Due Dates",
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        224,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Due Tomorrow"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Due Today"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Overdue"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6c4d309a-afa0-454b-b018-d53644c172b9",
+      "name": "Route by Payment Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        2480
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "5ff48831-420e-4bde-89a8-011685913a64",
+      "name": "Format Reminder Tomorrow",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        2304
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "cc7a06fa-19e9-4900-946a-9c30cdd1cc87",
+      "name": "Format Reminder Today",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "fccaa5ed-842b-45d2-8fc7-5fb36468936e",
+      "name": "Format Overdue Reminder",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        2688
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "f3cc6c77-837d-4fe8-aecc-bd0306bfaee2",
+      "name": "Combine All Reminders",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "51fb0c4f-ff54-43d7-98b0-70a890668580",
+      "name": "Split Reminders for Sending",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        2496
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "1635b636-ceef-416e-9fe6-619d74892eb0",
+      "name": "Rate Limit Reminders",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        2496
+      ],
+      "webhookId": "c80703ae-b044-4470-b31b-f63db1f8a330"
+    },
+    {
+      "parameters": {},
+      "id": "b40e5f58-8988-4915-8aa2-5ec2ae50cff5",
+      "name": "Send Payment Reminder",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        2496
+      ],
+      "webhookId": "c7f97472-6746-48f1-bff5-38b1e3b59853",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "cXHxigmLTjo7zuzO",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "00fe9439-2c1e-423e-981d-cb349e259c7a",
+      "name": "Log Sent Reminders",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1792,
+        2496
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0l6FAoTElJAvAU3h",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Supply/Demand and Price Inquiry",
+        "height": 496,
+        "width": 1824
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "a45a20a6-faa1-4226-beea-55b25030e49f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# ",
+        "height": 320,
+        "width": 1824,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "4aa929f7-a926-4967-98e8-2f1200c67fb6",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "height": 864,
+        "width": 1824,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        608
+      ],
+      "typeVersion": 1,
+      "id": "fe87fd95-c840-4afd-a1bb-2cad3dbb78e3",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "height": 384,
+        "width": 2704,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        1472
+      ],
+      "typeVersion": 1,
+      "id": "4248ea67-d8ad-48eb-9f72-fa668a763d32",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "height": 400,
+        "width": 2144,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        1856
+      ],
+      "typeVersion": 1,
+      "id": "334b9e31-f876-43a2-b566-391e784e6a63",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "height": 608,
+        "width": 2496,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        2256
+      ],
+      "typeVersion": 1,
+      "id": "c92fa6ea-7e9b-4b12-af91-fecfb8836586",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily 10 AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Get Supplier Master Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Buyer Master Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Supplier Master Data": {
+      "main": [
+        [
+          {
+            "node": "Filter High Priority Suppliers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Buyer Master Data": {
+      "main": [
+        [
+          {
+            "node": "Filter Active Buyers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High Priority Suppliers": {
+      "main": [
+        [
+          {
+            "node": "Generate Supplier Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Active Buyers": {
+      "main": [
+        [
+          {
+            "node": "Generate Buyer Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Supplier Messages": {
+      "main": [
+        [
+          {
+            "node": "Combine All Messages for Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Buyer Messages": {
+      "main": [
+        [
+          {
+            "node": "Combine All Messages for Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Messages for Approval": {
+      "main": [
+        [
+          {
+            "node": "Format Approval Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Approval Request": {
+      "main": [
+        [
+          {
+            "node": "Send Approval Request Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approval Response Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Decision": {
+      "main": [
+        [
+          {
+            "node": "Log Approval Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Approval Decision": {
+      "main": [
+        [
+          {
+            "node": "Get Approved Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Approved Messages": {
+      "main": [
+        [
+          {
+            "node": "Split Messages for Sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Messages for Sending": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Delay": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Message": {
+      "main": [
+        [
+          {
+            "node": "Log Sent Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Reply Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration Reply": {
+      "main": [
+        [
+          {
+            "node": "Lookup Contact in Master Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Contact in Master Data": {
+      "main": [
+        [
+          {
+            "node": "Route by Contact Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model Supplier": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Extract Supplier Offer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Parser Supplier Data": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Extract Supplier Offer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model Buyer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Extract Buyer Demand",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Parser Buyer Data": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Extract Buyer Demand",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Contact Type": {
+      "main": [
+        [
+          {
+            "node": "AI Extract Supplier Offer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Extract Buyer Demand",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Extract Supplier Offer": {
+      "main": [
+        [
+          {
+            "node": "Tag Supplier Offer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Extract Buyer Demand": {
+      "main": [
+        [
+          {
+            "node": "Tag Buyer Demand",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Supplier Offer": {
+      "main": [
+        [
+          {
+            "node": "Save Supplier Offer to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Buyer Demand": {
+      "main": [
+        [
+          {
+            "node": "Save Buyer Demand to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hourly Matching Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration Matching",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration Matching": {
+      "main": [
+        [
+          {
+            "node": "Get Today Supplier Offers",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Today Buyer Demands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Today Supplier Offers": {
+      "main": [
+        [
+          {
+            "node": "Match Offers with Demands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Today Buyer Demands": {
+      "main": [
+        [
+          {
+            "node": "Match Offers with Demands",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Match Offers with Demands": {
+      "main": [
+        [
+          {
+            "node": "Calculate Profit Margins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Profit Margins": {
+      "main": [
+        [
+          {
+            "node": "Calculate Risk Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Risk Scores": {
+      "main": [
+        [
+          {
+            "node": "Calculate Cash Flow Impact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Cash Flow Impact": {
+      "main": [
+        [
+          {
+            "node": "Sort by Best Profit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort by Best Profit": {
+      "main": [
+        [
+          {
+            "node": "Filter Profitable Matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Profitable Matches": {
+      "main": [
+        [
+          {
+            "node": "Format Decision Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Decision Summary": {
+      "main": [
+        [
+          {
+            "node": "Save Best Combinations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Best Combinations": {
+      "main": [
+        [
+          {
+            "node": "Send Decision Approval Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transaction Approval Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Transaction Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Transaction Approval": {
+      "main": [
+        [
+          {
+            "node": "Log Transaction Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Transaction Decision": {
+      "main": [
+        [
+          {
+            "node": "Get Approved Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Approved Transactions": {
+      "main": [
+        [
+          {
+            "node": "Split Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Transactions": {
+      "main": [
+        [
+          {
+            "node": "Format Purchase Order Message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Sales Confirmation Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Purchase Order Message": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Purchase Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Purchase Messages": {
+      "main": [
+        [
+          {
+            "node": "Send Purchase Order to Supplier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Purchase Order to Supplier": {
+      "main": [
+        [
+          {
+            "node": "Log Purchase Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Sales Confirmation Message": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Sales Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Sales Messages": {
+      "main": [
+        [
+          {
+            "node": "Send Sales Confirmation to Buyer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Sales Confirmation to Buyer": {
+      "main": [
+        [
+          {
+            "node": "Log Sales Confirmations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Payment Check Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration Payments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration Payments": {
+      "main": [
+        [
+          {
+            "node": "Get Payment Tracking Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Payment Tracking Data": {
+      "main": [
+        [
+          {
+            "node": "Calculate Due Dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Due Dates": {
+      "main": [
+        [
+          {
+            "node": "Route by Payment Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Payment Status": {
+      "main": [
+        [
+          {
+            "node": "Format Reminder Tomorrow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Reminder Today",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Overdue Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Reminder Tomorrow": {
+      "main": [
+        [
+          {
+            "node": "Combine All Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Reminder Today": {
+      "main": [
+        [
+          {
+            "node": "Combine All Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Overdue Reminder": {
+      "main": [
+        [
+          {
+            "node": "Combine All Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Reminders": {
+      "main": [
+        [
+          {
+            "node": "Split Reminders for Sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Reminders for Sending": {
+      "main": [
+        [
+          {
+            "node": "Rate Limit Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate Limit Reminders": {
+      "main": [
+        [
+          {
+            "node": "Send Payment Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Payment Reminder": {
+      "main": [
+        [
+          {
+            "node": "Log Sent Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "9700e2b6-1461-4214-859e-cf8f626348fb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5e666cf0a834beac1b11332fc921557fab73f343b8d4577440de649a005ca4f4"
+  },
+  "id": "qsoBHveckAFA3hTiguS1O",
+  "tags": []
+}
